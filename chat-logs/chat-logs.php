@@ -12,8 +12,8 @@ class SSC_Chat_Logs {
         // Create table on plugin activation
         register_activation_hook(plugin_dir_path(__DIR__) . 'smart-search-chatbot.php', [$this, 'create_table']);
 
-        // Add admin menu for logs page
-        add_action('admin_menu', [$this, 'add_admin_menu']);
+        // NOTE: Admin menu registration now handled by Admin Menu Manager
+        // add_action('admin_menu', [$this, 'add_admin_menu']);
 
 	// Add settings for chat-log pruning
 	add_action('admin_init', [$this, 'register_settings']);

@@ -36,6 +36,12 @@ add_action('plugins_loaded', function() {
 	\SSGC\Persona\Manager::init();
 });
 
+// Initialize Admin Menu
+add_action('plugins_loaded', function() {
+	require_once __DIR__ . '/includes/class-ssgc-admin-menu.php';
+	\SSGC\Admin_Menu\Manager::init();
+});
+
 /**
  * Security Functions
  */
@@ -228,18 +234,16 @@ add_action( 'admin_init', 'ssgc_register_settings' );
 
 /**
  * Add settings page
+ * 
+ * NOTE: This is now handled by the Admin Menu Manager.
+ * Keeping this function for backwards compatibility with the new menu system.
  */
 function ssgc_register_options_page() {
-	add_options_page(
-		'Smart Search Chatbot Settings',
-		'Smart Search Chatbot',
-		'manage_options',
-		'ssgc-settings',
-		'ssgc_options_page_html'
-	);
+	// This function is kept for backwards compatibility
+	// The actual menu registration is now handled by SSGC\Admin_Menu\Manager
 }
 
-add_action( 'admin_menu', 'ssgc_register_options_page' );
+// NOTE: Removed add_action for 'admin_menu' - now handled by Admin Menu Manager
 
 /**
  * Render settings page HTML

@@ -23,8 +23,7 @@ class Manager {
     public static function init() {
         $instance = new self();
         
-        // Admin hooks
-        add_action('admin_menu', [$instance, 'register_admin_menu']);
+        // Admin hooks - NOTE: Menu registration now handled by Admin Menu Manager
         add_action('admin_post_ssgc_persona_save', [$instance, 'handle_save']);
         add_action('wp_ajax_ssgc_persona_preview', [$instance, 'handle_preview']);
         
@@ -156,15 +155,15 @@ class Manager {
         // Handle reset action
         if (isset($_POST['reset_defaults'])) {
             $this->reset_defaults();
-            wp_redirect(add_query_arg(['page' => 'ssgc-persona', 'message' => 'reset'], admin_url('options-general.php')));
+            wp_redirect(add_query_arg(['page' => 'ssgc-persona', 'message' => 'reset'], admin_url('admin.php')));
             exit;
         }
         
         // Save settings
         if ($this->save_settings($_POST)) {
-            wp_redirect(add_query_arg(['page' => 'ssgc-persona', 'message' => 'saved'], admin_url('options-general.php')));
+            wp_redirect(add_query_arg(['page' => 'ssgc-persona', 'message' => 'saved'], admin_url('admin.php')));
         } else {
-            wp_redirect(add_query_arg(['page' => 'ssgc-persona', 'message' => 'error'], admin_url('options-general.php')));
+            wp_redirect(add_query_arg(['page' => 'ssgc-persona', 'message' => 'error'], admin_url('admin.php')));
         }
         exit;
     }
